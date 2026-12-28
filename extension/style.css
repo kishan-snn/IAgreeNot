@@ -1,0 +1,6 @@
+.iagreenot-highlight {
+    background-color: rgba(255, 230, 0, 0.35) !important;
+    border-bottom: 2px solid #f59e0b !important;
+    border-radius: 3px;
+    padding: 2px 4px;
+}

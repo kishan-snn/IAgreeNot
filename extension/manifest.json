@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "IAgreeNot",
+    "version": "0.1",
+    "description": "Highlights risky clauses in privacy policy locally",
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "css": ["style.css"]
+        }
+    ]
+}
