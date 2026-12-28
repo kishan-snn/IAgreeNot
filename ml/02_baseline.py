@@ -27,7 +27,7 @@ print("label classes found:", mlb.classes_)
 
 model = make_pipeline(
     TfidfVectorizer(ngram_range=(0, 3), max_features=20000),
-    OneVsRestClassifier(LogisticRegression(max_iter= 1000))
+    OneVsRestClassifier(LogisticRegression(max_iter= 1000, class_weight="balanced"))
 )
 
 #4. train
