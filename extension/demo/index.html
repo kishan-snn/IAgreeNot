@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAgreeNot — Live Privacy Policy Scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    button {
+      margin: 0.75rem 0.5rem 1.5rem 0;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      border: none;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    #results p {
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      background: #1e293b;
+    }
+    .iagreenot-highlight {
+      color: #fef3c7;
+    }
+  </style>
+</head>
+<body>
+  <h1>IAgreeNot — Live Demo</h1>
+  <p>Paste any privacy policy text below. It runs the trained TF-IDF + Logistic Regression model <strong>100% locally in your browser</strong>—no server required.</p>
+
+  <textarea id="policy-input" placeholder="Paste privacy policy paragraphs here..."></textarea>
+  <div>
+    <button id="scan-btn">Scan Policy</button>
+    <button id="sample-btn" class="secondary">Try Sample Policy</button>
+  </div>
+
+  <div id="results"></div>
+
+  <script src="predict.js"></script>
+  <script>
+    const LABEL_NAMES = {
+      0: "Data Retention",
+      1: "Data Security",
+      2: "Do Not Track",
+      3: "First Party Collection/Use",
+      4: "International and Specific Audiences",
+      5: "Introductory/Generic",
+      6: "Policy Change",
+      7: "Practice Not Covered",
+      8: "Privacy Contact Information",
+      9: "Third Party Sharing/Collection",
+      10: "User Access, Edit and Deletion",
+      11: "User Choice/Control",
+    };
+
+    const SAMPLE = `We collect information such as your first name, email address, and phone number when you register for an account.
+
+We may share your personal information with third-party marketing partners and advertisers for their direct marketing purposes.
+
+We will retain your information for as long as your account is active or as needed to provide you with services.
+
+If you have any questions about this privacy policy, please contact us at privacy@example.com.`;
+
+    document.getElementById("sample-btn").addEventListener("click", () => {
+      document.getElementById("policy-input").value = SAMPLE;
+    });
+
+    document.getElementById("scan-btn").addEventListener("click", async () => {
+      const raw = document.getElementById("policy-input").value;
+      const resultsEl = document.getElementById("results");
+      resultsEl.innerHTML = "";
+
+      const paragraphs = raw
+        .split(/\n+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 20);
+
+      for (const text of paragraphs) {
+        const p = document.createElement("p");
+        p.textContent = text;
+
+        const preds = await predictText(text, 0.65);
+        if (preds.length > 0) {
+          p.classList.add("iagreenot-highlight");
+          p.title = preds
+            .map((x) => `${LABEL_NAMES[x.label]} (${Math.round(x.score * 100)}%)`)
+            .join(", ");
+          const badge = document.createElement("small");
+          badge.style.display = "block";
+          badge.style.marginTop = "0.35rem";
+          badge.style.color = "#fcd34d";
+          badge.textContent = "Detected: " + p.title;
+          p.appendChild(badge);
+        }
+        resultsEl.appendChild(p);
+      }
+    });
+  </script>
+</body>
+</html>
