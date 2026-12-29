@@ -19,7 +19,7 @@ y_test_raw = dataset["test"]["label"]
 #2. convert lists into multi-hot bianry arrays
 mlb = MultiLabelBinarizer()
 y_train = mlb.fit_transform(y_train_raw)
-y_test = mlb.fit_transform(y_test_raw)
+y_test = mlb.transform(y_test_raw)
 
 print("label classes found:", mlb.classes_)
 
