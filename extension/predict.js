@@ -6,7 +6,7 @@ async function loadModel() {
   const url =
     typeof chrome !== "undefined" && chrome.runtime?.getURL
       ? chrome.runtime.getURL("model.json")
-      : "./model.json";
+      : "../extension/model.json";
   const res = await fetch(url);
   MODEL = await res.json();
   return MODEL;
