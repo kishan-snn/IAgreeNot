@@ -7,7 +7,7 @@ It uses a multi-label **TF-IDF + Logistic Regression** model trained on the `alz
 ## Live Demo & Download
 
 - **Playable demo:** https://kishan-snn.github.io/IAgreeNot/demo/
-- **Direct extension download:** https://github.com/kishan-snn/IAgreeNot/releases/latest/download/IAgreeNot-v1.0.zip
+- **Direct extension download:** https://github.com/kishan-snn/IAgreeNot/releases/latest/download/IAgreeNot-v1.0.0.zip
 
 ## How to install the extension (Chrome / Edge / Brave)
 
